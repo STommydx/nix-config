@@ -8,6 +8,7 @@ in
   programs.ssh.settings."claude.narwhl.internal" = {
     HostName = "100.121.61.2";
     User = "system";
+    KexAlgorithms = "mlkem768x25519-sha256,sntrup761x25519-sha512";
     ProxyCommand = "${pkgs.netcat}/bin/nc -X 5 -x 127.0.0.1:1055 %h %p";
     DynamicForward = "127.0.0.1:${toString tunnelPort}";
     # share one connection so the forward is bound once across sessions
