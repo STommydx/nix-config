@@ -144,7 +144,7 @@ nix flake show
 
 | Host | Type | Purpose | Platform |
 |------|------|---------|----------|
-| desktopdx | Bare-metal | Main PC desktop, gaming and development | AMD |
+| desktopdx | Bare-metal | Main PC desktop, gaming, development, and Tailscale SSH proxy | AMD |
 | workpcdx | Bare-metal | Work PC desktop | Intel |
 | gitdx | Proxmox LXC | Git server running Forgejo | Container |
 | guardiandx | Proxmox LXC | AdGuard Home DNS server | Container |
@@ -152,6 +152,14 @@ nix flake show
 | winpcdx | WSL | WSL environment in Windows PC | WSL |
 | sysspcdx | WSL Tarball | WSL Tarball building for SYSS PCs | WSL |
 | installer-iso | NixOS | Custom installer ISO | ISO |
+
+#### desktopdx Tailscale work proxy
+
+desktopdx runs the Tailscale userspace SOCKS5/HTTP proxy in a NixOS-managed Docker container, bound only to `127.0.0.1:1055`. The shared Home Manager SSH entry for `claude.narwhl.internal` already uses this endpoint.
+
+Add a reusable, non-ephemeral auth key as `tailscale_proxy_authkey` in the SOPS-encrypted `secrets/secrets.yaml`. The host module mounts the decrypted key read-only and passes Tailscale's `file:` auth-key form. The proxy cannot authenticate until that encrypted value is present.
+
+The node is named `desktopdx-proxy`; grant that node or its tag ACL access to the intended SSH targets. Its identity persists in Docker's `tailscale-state` volume. The generated systemd unit `docker-tailscale-proxy` starts at boot and restarts on failure. Inspect it with `systemctl status docker-tailscale-proxy` and `docker logs tailscale-proxy`.
 
 ### Darwin Hosts
 
