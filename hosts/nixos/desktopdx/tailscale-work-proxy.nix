@@ -31,7 +31,6 @@
       capabilities = {
         ALL = false;
       };
-      log-driver = "json-file";
       extraOptions = [
         "--security-opt=no-new-privileges:true"
         "--health-cmd=wget -qO- http://127.0.0.1:9002/healthz"
@@ -39,8 +38,6 @@
         "--health-timeout=5s"
         "--health-retries=3"
         "--health-start-period=30s"
-        "--log-opt=max-size=10m"
-        "--log-opt=max-file=3"
       ];
     };
   };
