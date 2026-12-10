@@ -163,6 +163,8 @@ Create the auth key as single-use, not ephemeral, without tags, and pre-approved
 
 The node is named `desktopdx-proxy` and has the access of the user who created the auth key. The generated systemd unit `docker-tailscale-proxy` starts at boot and restarts on failure, and the container logs go to the journal. Inspect it with `systemctl status docker-tailscale-proxy` and `journalctl -u docker-tailscale-proxy`.
 
+The image tag is pinned in the module as `imageVersion`, because Tailscale does not publish a Docker image for every release. When desktopdx's own Tailscale moves to a newer minor version than the image, for example after updating flake inputs, the build prints a warning. Bump `imageVersion` to the newest tag on Docker Hub; the container restarts with the new image and keeps its identity in the `tailscale-state` volume.
+
 ### Darwin Hosts
 
 | Host | Type | Purpose |

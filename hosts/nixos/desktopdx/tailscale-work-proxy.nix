@@ -1,12 +1,26 @@
-{ config, ... }:
+{ config, lib, ... }:
 
+let
+  # Tailscale does not publish a Docker image for every release, so the tag stays
+  # pinned to one that exists instead of following nixpkgs. Bump it to the newest
+  # tag on Docker Hub when the warning below fires.
+  imageVersion = "1.106.4";
+  hostVersion = config.services.tailscale.package.version;
+  imageMinor = lib.versions.majorMinor imageVersion;
+  hostMinor = lib.versions.majorMinor hostVersion;
+in
 {
+  warnings = lib.optional (lib.versionOlder imageMinor hostMinor) ''
+    tailscale-proxy: image v${imageVersion} is behind the host's Tailscale ${hostVersion}.
+    Bump imageVersion in hosts/nixos/desktopdx/tailscale-work-proxy.nix to the newest tag on Docker Hub.
+  '';
+
   sops.secrets.tailscale_proxy_authkey = { };
 
   virtualisation.oci-containers = {
     backend = "docker";
     containers.tailscale-proxy = {
-      image = "tailscale/tailscale:v1.102.3";
+      image = "tailscale/tailscale:v${imageVersion}";
       autoStart = true;
 
       environment = {
