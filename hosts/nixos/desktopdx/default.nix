@@ -15,6 +15,7 @@
     ./hardware-configuration.nix
     ./disk-config.nix
     ./backup.nix
+    ./tailscale-work-proxy.nix
   ];
 
   # Home Manager setting for host

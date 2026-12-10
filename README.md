@@ -144,7 +144,7 @@ nix flake show
 
 | Host | Type | Purpose | Platform |
 |------|------|---------|----------|
-| desktopdx | Bare-metal | Main PC desktop, gaming and development | AMD |
+| desktopdx | Bare-metal | Main PC desktop, gaming, development, and Tailscale work proxy | AMD |
 | workpcdx | Bare-metal | Work PC desktop | Intel |
 | gitdx | Proxmox LXC | Git server running Forgejo | Container |
 | guardiandx | Proxmox LXC | AdGuard Home DNS server | Container |
@@ -152,6 +152,16 @@ nix flake show
 | winpcdx | WSL | WSL environment in Windows PC | WSL |
 | sysspcdx | WSL Tarball | WSL Tarball building for SYSS PCs | WSL |
 | installer-iso | NixOS | Custom installer ISO | ISO |
+
+#### desktopdx Tailscale work proxy
+
+desktopdx runs the Tailscale userspace SOCKS5/HTTP proxy in a NixOS-managed Docker container, bound only to `127.0.0.1:1055`. The shared Home Manager SSH entry for `claude.narwhl.internal` already uses this endpoint.
+
+The auth key lives as `tailscale_proxy_authkey` in the SOPS-encrypted `secrets/secrets.yaml`. The host module mounts the decrypted key read-only and passes Tailscale's `file:` auth-key form. sops-nix checks that every declared secret exists in the file, so desktopdx does not build until this key is added.
+
+Create the auth key as single-use, not ephemeral, without tags, and pre-approved if the tailnet requires device approval. The proxy must not be tagged: a tagged device cannot reach machines shared into the tailnet, and the SSH targets are shared machines. A device without tags belongs to the user who created the key, so it keeps that user's access, but its node key expires (180 days by default). After the first login, turn off key expiry for `desktopdx-proxy` in the admin console (Machines, then the device's menu, then Disable key expiry). A single-use key is enough because the container uses it only for the first login (`TS_AUTH_ONCE`); the node's identity then persists in Docker's `tailscale-state` volume. If that volume is removed, the spent key cannot log in again: put a new key in `secrets/secrets.yaml` and rebuild.
+
+The node is named `desktopdx-proxy` and has the access of the user who created the auth key. The generated systemd unit `docker-tailscale-proxy` starts at boot and restarts on failure, and the container logs go to the journal. Inspect it with `systemctl status docker-tailscale-proxy` and `journalctl -u docker-tailscale-proxy`.
 
 ### Darwin Hosts
 
