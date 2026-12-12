@@ -1,9 +1,13 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
+let
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   # vibe coding tools
-  environment.systemPackages = with pkgs; [
-    # claude-code-bin
-    opencode
+  environment.systemPackages = [
+    llmAgents.antigravity-cli
+    # llmAgents.claude-code
+    llmAgents.omp
   ];
 }
