@@ -6,11 +6,8 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    beekeeper-studio
     google-chrome # extra chrome based browser for web development
-    insomnia
     jetbrains-toolbox
-    vscode
     zed-editor # text editor and IDE
   ];
 
@@ -29,11 +26,6 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.meslo-lg
     nerd-fonts.ubuntu-sans
-  ];
-
-  # Temporarily allow the current Nixpkgs Beekeeper Studio release despite its EOL Electron.
-  nixpkgs.config.permittedInsecurePackages = [
-    "beekeeper-studio-6.1.4"
   ];
 
 }

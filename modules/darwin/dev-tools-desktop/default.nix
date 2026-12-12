@@ -27,12 +27,9 @@
   homebrew = {
     casks = [
       "atomicjar/tap/testcontainers-desktop"
-      "beekeeper-studio"
       "google-chrome" # extra chrome based browser for web development
-      "insomnia"
       "jetbrains-toolbox"
       "orbstack"
-      "visual-studio-code"
       "zed"
     ];
     taps = [
