@@ -39,12 +39,15 @@
       number = true;
     };
     plugins = {
+      blink-cmp = {
+        enable = true;
+        settings.keymap.preset = "super-tab";
+      };
       bufferline = {
         enable = true;
         settings.options.separatorStyle = "slant";
       };
       comment.enable = true;
-      coq-nvim.enable = true;
       gitsigns.enable = true;
       lualine.enable = true;
       lsp = {
