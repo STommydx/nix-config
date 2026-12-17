@@ -16,10 +16,15 @@
     duf
     iperf # network speed testing
     fastfetch # :D
+    fluxcd # Flux CD CLI
+    kubectl # Kubernetes CLI
+    kubernetes-helm # Helm CLI for Kubernetes
+    kustomize # Kubernetes YAML customization tool
     opentofu # Terraform witho shxt license
     rclone
     restic
     sops # managing secrets
+    talosctl # Talos Linux CLI
     valkey # for valkey-cli to manage Redis and Valkey instances
     yq # YAML query and manipulation
   ];

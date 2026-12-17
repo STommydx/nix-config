@@ -15,7 +15,10 @@
     BUNDLE_USER_CONFIG = "${config.xdg.configHome}/bundle/config";
     BUNDLE_USER_PLUGIN = "${config.xdg.dataHome}/bundle";
     DOCKER_CONFIG = "${config.xdg.configHome}/docker";
+    KUBECACHEDIR = "${config.xdg.cacheHome}/kube";
+    KUBECONFIG = "${config.xdg.configHome}/kube/config";
     NPM_CONFIG_USERCONFIG = "${config.home.homeDirectory}/${config.xdg.configFile."npm/npmrc".target}";
+    TALOSCONFIG = "${config.xdg.configHome}/talos/config";
     WGETRC = "${config.home.homeDirectory}/${config.xdg.configFile."wgetrc".target}";
   };
 
