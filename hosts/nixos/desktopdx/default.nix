@@ -33,6 +33,9 @@
   boot.plymouth.enable = true;
   # Linux 6.18.42 resulted in a kernel panic; the NTFS driver requires Linux 7.1+.
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Disable kernel memory allocation profiling (CONFIG_MEM_ALLOC_PROFILING) to
+  # avoid __pgalloc_tag_sub page-fault oopses and RCU stalls during heavy reclaim.
+  boot.kernelParams = [ "sysctl.vm.mem_profiling=never" ];
   boot.supportedFilesystems = [ "ntfs" ]; # enable ntfs support for windows partition mounting
 
   # Some random tools/programs, not sure which module they belong to...
