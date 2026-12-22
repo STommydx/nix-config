@@ -8,7 +8,7 @@
 
   stylix = {
     enable = true;
-    image = ./assets/shinjuku-rain.jpg;
+    image = ./assets/shinjuku-rain.webp;
     # base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-terminal-dark.yaml";
     polarity = "dark";
