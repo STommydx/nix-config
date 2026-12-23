@@ -10,7 +10,6 @@
     signal-desktop
     telegram-desktop
     thunderbird # email client
-    karere # whatsapp client
     zoom-us # video conference
   ];
 }
