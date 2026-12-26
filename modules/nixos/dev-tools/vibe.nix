@@ -9,6 +9,7 @@ in
     # Keep coding agents on llm-agents.nix for faster model and feature updates.
     llmAgents.antigravity-cli
     # llmAgents.claude-code
+    llmAgents.deja-vu # local search and recall over coding agent session history (deja)
     llmAgents.omp
 
     # Keep herdr on nixpkgs for NixOS-specific fixes (remote machine static
