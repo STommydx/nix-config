@@ -8,6 +8,7 @@ in
   environment.systemPackages = [
     # Keep coding agents on llm-agents.nix for faster model and feature updates.
     llmAgents.antigravity-hub # Antigravity desktop app
+    llmAgents.hermes-desktop # Hermes Agent desktop app
 
     # Keep on nixpkgs (alongside pkgs.herdr-core) for NixOS-specific fixes
     # (unwrapped binary so terminal PATH stays clean, Zig unwind fix, libGL/xdg-open).
