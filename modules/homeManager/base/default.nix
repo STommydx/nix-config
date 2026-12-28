@@ -10,6 +10,7 @@
     ./hm.nix
     ./vim.nix
     ./xdg.nix
+    ./zsh.nix
     ./claude-tunnel.nix
   ];
 
@@ -106,14 +107,6 @@
       sensible
       yank
     ];
-  };
-  programs.zsh = {
-    enable = true;
-    dotDir = "${config.xdg.configHome}/zsh";
-    history.path = "${config.xdg.stateHome}/zsh/history";
-    autosuggestion.enable = true;
-    historySubstringSearch.enable = true;
-    syntaxHighlighting.enable = true;
   };
 
   services.gpg-agent = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
