@@ -30,6 +30,38 @@ in
     HERMES_HOME = "${config.xdg.dataHome}/hermes";
   };
 
+  # Scope PI_CODING_AGENT_DIR to omp only (not globally) so omp keeps all files
+  # under XDG directories while deja indexes $XDG_DATA_HOME/omp/sessions once
+  # under the omp harness instead of duplicating them under pi.
+  home.file.".local/bin/omp" = {
+    executable = true;
+    text = ''
+      #!/usr/bin/env sh
+      set -eu
+
+      data_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/omp"
+      state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/omp"
+      cache_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/omp"
+
+      self=$(realpath "$0")
+      old_ifs=$IFS
+      IFS=:
+      for dir in $PATH; do
+        cand="$dir/omp"
+        if [ -x "$cand" ] && [ "$(realpath "$cand")" != "$self" ]; then
+          IFS=$old_ifs
+          mkdir -p "$data_dir" "$state_dir" "$cache_dir"
+          export PI_CODING_AGENT_DIR="''${PI_CODING_AGENT_DIR:-$data_dir}"
+          exec "$cand" "$@"
+        fi
+      done
+      IFS=$old_ifs
+
+      echo "omp: command not found" >&2
+      exit 127
+    '';
+  };
+
   programs.git.ignores = [
     # LLM context files and memory, should be explicitly committed
     "CLAUDE.md"

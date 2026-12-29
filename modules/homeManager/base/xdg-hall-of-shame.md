@@ -36,4 +36,3 @@ See [xdg.nix](./xdg.nix) for the tools that *can* be relocated via environment v
 - **`.zshenv`** — Home Manager bootstrap shim sourcing `$XDG_CONFIG_HOME/zsh/.zshenv` (only avoidable via system-level `/etc/zshenv`).
 - **`.face`** — Explicitly placed in [../base-desktop/default.nix](../base-desktop/default.nix) for GNOME avatar support.
 - **`.icons`, `.themes`, `.Xresources`** — Managed Home Manager / Stylix symlinks for X11/GTK compatibility.
-- **`.omp`** — Supports `PI_CODING_AGENT_DIR` / `omp config init-xdg`, intentionally deferred while `deja` indexes `~/.omp/agent/sessions`.
