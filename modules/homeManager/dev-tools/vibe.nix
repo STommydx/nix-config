@@ -16,6 +16,7 @@ let
   ];
   dejaSyncEnv = {
     CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+    HERMES_HOME = "${config.xdg.dataHome}/hermes";
     XDG_CACHE_HOME = config.xdg.cacheHome;
     XDG_CONFIG_HOME = config.xdg.configHome;
     XDG_DATA_HOME = config.xdg.dataHome;
@@ -26,6 +27,7 @@ in
   # settings for vibe coding tools
   home.sessionVariables = {
     CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude"; # https://github.com/anthropics/claude-code/issues/1455
+    HERMES_HOME = "${config.xdg.dataHome}/hermes";
   };
 
   programs.git.ignores = [
