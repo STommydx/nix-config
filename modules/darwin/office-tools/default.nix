@@ -10,7 +10,6 @@
     casks = [
       "signal"
       "telegram"
-      "zoom"
     ];
     masApps = {
       "WhatsApp Messenger" = 310633997;

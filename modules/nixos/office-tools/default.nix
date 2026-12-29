@@ -10,6 +10,5 @@
     signal-desktop
     telegram-desktop
     thunderbird # email client
-    zoom-us # video conference
   ];
 }
