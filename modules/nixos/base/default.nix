@@ -95,8 +95,14 @@
   # BTRFS file maintenance
   services.btrfs.autoScrub.enable = lib.mkDefault true;
 
-  # enable SSH service for remote access
-  services.openssh.enable = true;
+  # enable SSH service for remote access (password login is opt-in per host)
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = lib.mkDefault false;
+      KbdInteractiveAuthentication = lib.mkDefault false;
+    };
+  };
 
   # use ZSH as default shell for all users
   users.defaultUserShell = pkgs.zsh;
