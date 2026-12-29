@@ -44,6 +44,8 @@
         "nix-command"
         "flakes"
       ];
+      # Follow XDG Base Directory spec (~/.local/state/nix instead of ~/.nix-profile, ~/.nix-defexpr)
+      use-xdg-base-directories = true;
       # allow remote builds for admins
       trusted-users = [
         "@wheel"
@@ -58,6 +60,11 @@
   };
 
   programs._1password.enable = true;
+
+  # Keep bash history out of $HOME without enabling Home Manager's programs.bash
+  programs.bash.interactiveShellInit = ''
+    export HISTFILE="''${XDG_STATE_HOME:-$HOME/.local/state}/bash_history"
+  '';
 
   # for cloning configurations from git repository
   programs.git.enable = true;
