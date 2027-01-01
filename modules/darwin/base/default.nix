@@ -52,7 +52,10 @@
         "flakes"
       ];
       extra-substituters = [
-        "https://cache.numtide.com"
+        # Lower priority than cache.nixos.org (40) because cache.numtide.com advertises
+        # Priority: 30 and serves .nar.zst without edge caching (cf-cache-status: DYNAMIC),
+        # so without this override it steals shared nixpkgs paths at much lower speeds.
+        "https://cache.numtide.com?priority=50"
       ];
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
