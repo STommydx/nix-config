@@ -26,23 +26,12 @@
     pnpm
     pre-commit
     protobuf
-    # Temporary workaround for python3.14-doc failing to build with sphinx 9.2.0.
-    # Remove once https://github.com/NixOS/nixpkgs/issues/607229 (PR #607275) reaches nixos-unstable.
-    (
-      (python3.withPackages (
-        pythonPkgs: with pythonPkgs; [
-          ipython
-          pandas
-        ]
-      )).overrideAttrs
-        (old: {
-          passthru = old.passthru // {
-            doc = old.passthru.doc.overrideAttrs {
-              preBuildSphinx = "ln -s Doc/tools tools";
-            };
-          };
-        })
-    )
+    (python3.withPackages (
+      pythonPkgs: with pythonPkgs; [
+        ipython
+        pandas
+      ]
+    ))
     rustc
     treefmt
     uv
