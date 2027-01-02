@@ -37,11 +37,10 @@
     };
 
     # for QoL improvements in installer ISO
-    nixos-images.url = "github:nix-community/nixos-images";
-
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
+    nixos-images = {
+      url = "github:nix-community/nixos-images";
+      inputs.nixos-stable.follows = "nixpkgs";
+      inputs.nixos-unstable.follows = "nixpkgs";
     };
 
     nixvim = {
@@ -77,7 +76,6 @@
       home-manager,
       nixpkgs,
       deploy-rs,
-      nixos-generators,
       treefmt-nix,
       ...
     }@inputs:
@@ -98,6 +96,7 @@
         "winpcdx"
         "sysspcdx"
         "bastiondx"
+        "installer-iso"
       ];
       darwinHosts = [
         "macbookdx"
@@ -177,24 +176,10 @@
         );
 
       packages.x86_64-linux = {
-        # disabled until upstream nixos-images update for package rename
-        # `zfsUnstable` to `zfs_unstable`
-        # https://github.com/nix-community/nixos-images/blob/be92b53bf066324bcfb695fb69210c851baab086/nix/installer.nix#L22
-        # installer-iso = nixos-generators.nixosGenerate {
-        #   system = "x86_64-linux";
-        #   modules = [
-        #     ./hosts/nixos/installer-iso
-        #   ];
-        #   specialArgs = { inherit inputs outputs; };
-        #   format = "install-iso";
-        # };
-        # bastiondx = nixos-generators.nixosGenerate {
-        #   inherit system;
-        #   modules = [
-        #     ./config/linux/hosts/bastiondx/configuration.nix
-        #   ];
-        #   format = "proxmox-lxc";
-        # };
+        installer-iso = self.nixosConfigurations.installer-iso.config.system.build.image;
+        bastiondx-lxc = self.nixosConfigurations.bastiondx.config.system.build.image;
+        sysspcdx-wsl = self.nixosConfigurations.sysspcdx.config.system.build.tarballBuilder;
+        winpcdx-wsl = self.nixosConfigurations.winpcdx.config.system.build.tarballBuilder;
       };
 
       deploy.nodes = {

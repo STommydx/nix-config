@@ -16,8 +16,11 @@ When making changes to this Nix configuration:
 # Check the configuration for syntax and logical errors
 nix flake check
 
-# Build a specific host configuration
-nix build .#<hostname>
+# Build an image package (installer-iso, bastiondx-lxc, sysspcdx-wsl, winpcdx-wsl)
+nix build .#<package>
+
+# Build a NixOS host configuration without activating
+nixos-rebuild build --flake ".#<hostname>"
 
 # Apply NixOS configuration (for NixOS hosts)
 sudo nixos-rebuild switch --flake ".#<hostname>"
@@ -102,7 +105,7 @@ deploy --skip-checksums
 ### Testing
 
 - Use `nix flake check` to validate configurations
-- Test specific configurations with `nix build .#<hostname>`
+- Build NixOS hosts with `nixos-rebuild build --flake ".#<hostname>"` and image packages with `nix build .#<package>`
 - For Home Manager configurations: `home-manager switch --flake ".#<hostname>"`
 
 ## Important Notes
