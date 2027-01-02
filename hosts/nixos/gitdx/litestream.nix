@@ -53,8 +53,4 @@
     User = lib.mkForce "git";
     Group = lib.mkForce "git";
   };
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "litestream-0.3.13"
-  ];
 }

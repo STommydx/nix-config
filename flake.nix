@@ -7,7 +7,7 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     darwin = {
-      url = "github:lnl7/nix-darwin/master";
+      url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -87,7 +87,6 @@
       defaultSystems = [
         "aarch64-darwin"
         "aarch64-linux"
-        "x86_64-darwin"
         "x86_64-linux"
       ];
       eachSystem = lib.genAttrs defaultSystems;
@@ -224,29 +223,35 @@
       formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
 
       checks =
-        eachSystem (
-          system:
-          (
+        lib.recursiveUpdate
+          (eachSystem (
+            system:
             {
               formatting = treefmtEval.${system}.config.build.check self;
             }
             // (deploy-rs.lib.${system}.deployChecks self.deploy)
-          )
-        )
-        // {
-          # checks for darwin hosts
-          aarch64-darwin = builtins.mapAttrs (
-            host: darwinConfiguration: darwinConfiguration.system
-          ) outputs.darwinConfigurations;
+          ))
+          {
+            # checks for darwin hosts
+            aarch64-darwin =
+              (builtins.mapAttrs (
+                _host: darwinConfiguration: darwinConfiguration.system
+              ) outputs.darwinConfigurations)
+              // (builtins.listToAttrs (
+                builtins.map (host: {
+                  name = host;
+                  value = outputs.homeConfigurations.${host}.activationPackage;
+                }) homeManagerDarwinHosts
+              ));
 
-          # checks for home-manager hosts
-          x86_64-linux = builtins.listToAttrs (
-            builtins.map (host: {
-              name = host;
-              value = outputs.homeConfigurations.${host}.activationPackage;
-            }) homeManagerHosts
-          );
-        };
+            # checks for home-manager hosts
+            x86_64-linux = builtins.listToAttrs (
+              builtins.map (host: {
+                name = host;
+                value = outputs.homeConfigurations.${host}.activationPackage;
+              }) homeManagerHosts
+            );
+          };
 
     };
 }

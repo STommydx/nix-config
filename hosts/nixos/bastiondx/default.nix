@@ -25,9 +25,9 @@
   };
   home-manager.extraSpecialArgs = { inherit inputs outputs; };
 
-  networking.hostName = "winpcdx";
+  networking.hostName = "bastiondx";
 
-  # disable network manager for wsl to manage interfaces for mirrored netword mode
+  # disable network manager as interfaces are managed by the Proxmox LXC host
   networking.networkmanager.enable = lib.mkForce false;
 
   # services run on bastion host
