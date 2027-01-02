@@ -146,8 +146,8 @@ nix flake show
 |------|------|---------|----------|
 | desktopdx | Bare-metal | Main PC desktop, gaming, development, and Tailscale work proxy | AMD |
 | workpcdx | Bare-metal | Work PC desktop | Intel |
-| gitdx | Proxmox LXC | Git server running Forgejo | Container |
-| guardiandx | Proxmox LXC | AdGuard Home DNS server | Container |
+| gitdx | Proxmox VM | Git server running Forgejo | VM |
+| guardiandx | Proxmox VM | AdGuard Home DNS server | VM |
 | bastiondx | Proxmox LXC | Bastion host, Tailscale exit node and DNS AdBlocker | Container |
 | winpcdx | WSL | WSL environment in Windows PC | WSL |
 | sysspcdx | WSL Tarball | WSL Tarball building for SYSS PCs | WSL |
@@ -257,7 +257,7 @@ Deployments require proper SSH access and authentication set up beforehand.
 
 ### Bare-metal NixOS Hosts (with secrets)
 
-1. Build installation ISO: `nix build .#installer-iso`
+1. Build installation ISO: `nix build .#installer-iso` (outputs `result/iso/nixos-installer-x86_64-linux.iso`)
 2. Burn ISO to USB and boot
 3. Add SSH keys to authorized_keys
 4. Run Ansible scripts in `tools` directory to prepare installation
@@ -267,17 +267,24 @@ Deployments require proper SSH access and authentication set up beforehand.
 
 ### WSL Hosts (with secrets)
 
+To build a pre-configured WSL tarball directly (outputs a tarball builder script):
+
+```bash
+nix build .#sysspcdx-wsl   # or .#winpcdx-wsl
+sudo result/bin/nixos-wsl-tarball-builder
+```
+
+For manual installation onto an existing NixOS-WSL instance:
+
 1. Download and install [NixOS-WSL](https://nix-community.github.io/NixOS-WSL/install.html)
 2. Setup Nix flakes by enabling flags and install git in `/etc/nixos/configuration.nix`
 3. Install `age` and generate an age key at `/etc/sops-nix/key.txt`
 4. Add public key of generated age key to `.sops.yaml` and update keys
 5. Switch to configuration: `nixos-rebuild switch --flake ".#<hostname>"`
 
-Note: Ensure `dotfiles/p10k.conf.d/.p10k.zsh` is in `LF` instead of `CRLF` when checked out by Git for Windows.
-
 ### Proxmox LXC Containers
 
-1. Build tarball: `nix build .#<hostname>`
+1. Build tarball: `nix build .#<hostname>-lxc` (e.g. `nix build .#bastiondx-lxc`, or `nix build .#nixosConfigurations.<hostname>.config.system.build.image`; outputs `result/tarball/nixos-image-lxc-proxmox-*.tar.xz`)
 2. Upload tarball to Proxmox
 3. Create LXC container with tarball template
 4. Note IP and change root password if necessary
